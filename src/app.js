@@ -6,7 +6,9 @@ const app = express();
 await connectDB();
 
 app.use(express.json());
-
+app.get("/",(req,res)=>{
+    res.send("backend running successfully")
+})
 app.use("/api/url",router)
 app.get("/:shortCode", redirectController);
 
